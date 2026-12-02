@@ -1,35 +1,79 @@
-body{
-    margin:100px;
-    background-color: #28488e;
-    font-style: italic;
-    margin-top: -20px;
-
+body {
+    margin: 0;
+    padding: 30px 24px;
+    background-color: #f5f7fb;
+    color: #263238;
+    font-family: Arial, sans-serif;
+    font-style: normal;
+}
+main {
+    max-width: 1100px;
+    margin: 0 auto;
 }
 
-section{
+.team-heading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+#team-count {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0;
+}
+
+.search-heading {
+    border: 2px solid #ccc;
+    border-radius: 17px;
+}
+section {
     text-align: center;
-    
 }
 
-input{
-    padding: 4px;
-    border-radius: 4px;
+input {
+    box-sizing: border-box;
+    width: 320px;
+    max-width: 100%;
+    padding: 11px 16px;
+    border-radius: 50px;
+    text-align: center;
+    border: 2px solid #ccc;
+    outline: none;
 }
 
-header{
+input:focus {
+    border-color: #1e88e5;
+}
+
+header {
+    max-width: 1100px;
+    margin: 0 auto 35px;
     text-align: center;
 }
 
-image{
-    margin-right: -100px;
+header img {
+    width: 180px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto 10px;
+    border-radius: 24px;
 }
 
-#Team{
-    display : grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+#Pokemonresult img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 24px;
 }
 
+/* Team grid: 1 column on mobile, 2 on tablet, 3 on desktop (see media queries) */
+#Team {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+}
 
 .btn {
     margin-bottom: 8px;
@@ -62,40 +106,66 @@ image{
     background-color: #2e7d32;
 }
 
-.pokemon-card{
-    border: 12px solid black;
+.pokemon-card {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 320px;
+    min-height: 260px;
+    height: auto;
+    margin: auto;
     padding: 10px;
+    border: 3px solid rgb(242, 235, 235);
+    border-radius: 24px;
     text-align: center;
     background-color: white;
-    width: 280px;
-    margin: auto;
-    height: 260px;
+    overflow-wrap: anywhere;
+}
 
+.pokemon-card img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 24px;
+    border: 2px solid #ccc;
+}
+
+.pokemon-card p{
+    align-items: end;
 }
 
 .remove {
     margin-top: 8px;
-    background-color: #e53935;
+    color: red;
+    background-color: white;
+    border: 1px solid red;
+    padding: 10px 50px;
+    border-radius: 10px;
+    
 }
 
 .remove:hover {
     background-color: #b71c1c;
+    color: white;
 }
 
-.pokemon-card {
+.image-wrap {
     position: relative;
+    display: inline-block;
+}
+
+.image-wrap img {
+    display: block;
 }
 
 .stats {
     display: none;
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 65%;
+    inset: 0;
+    margin: 0;
     box-sizing: border-box;
-    padding: 15px;
-    border-radius: 15px;
+    padding: 8px;
+    text-align: left;
+    border-radius: 24px;
     background-color: #746287;
     color: white;
     z-index: 2;
@@ -106,15 +176,16 @@ image{
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 8px;
+    align-items: stretch;
+    gap: 6px;
 }
 
 .stat-row {
     display: grid;
-    grid-template-columns: 65px 30px 1fr;
-    gap: 8px;
+    grid-template-columns: 62px 24px 1fr;
+    gap: 6px;
     font-size: 12px;
-    align-items: start;
+    align-items: center;
 }
 
 .stat-bar {
@@ -134,7 +205,7 @@ image{
     font-weight: bold;
     color: rgb(239, 224, 93);
     font-style: normal;
-    font-size: 14px;
+    font-size: 11px;
 }
 .rename-button {
     position: absolute;
@@ -153,158 +224,6 @@ image{
     z-index: 3;
 }
 
-@media (max-width: 415px) {
-    body {
-        margin: 0 10px;
-        min-height: 896px;
-        overflow-x: hidden;
-    }
-
-    main,
-    section {
-        max-width: 100%;
-    }
-
-    #Pokemonresult img {
-        max-width: 100%;
-        height: auto;
-    }
-
-    header img {
-        max-width: 100%;
-        height: auto;
-    }
-
-    #Team {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-    }
-
-    .pokemon-card {
-        box-sizing: border-box;
-        width: 100%;
-        border-width: 6px;
-        padding: 6px;
-        height: auto;
-        min-height: 200px;
-        overflow: hidden;
-        font-size: 12px;
-    }
-
-    .pokemon-card img {
-        width: 100%;
-        max-width: 100%;
-        height: auto;
-    }
-
-    .stats {
-        padding: 6px;
-        gap: 4px;
-    }
-
-    .stat-row {
-        grid-template-columns: 45px 22px 1fr;
-        gap: 4px;
-        font-size: 10px;
-    }
-
-    .stat-name {
-        font-size: 10px;
-    }
-
-    .stat-bar {
-        height: 10px;
-    }
-}
-
-/* small devices */
-@media (max-width: 360px) {
-    #Team {
-        gap: 6px;
-    }
-
-    .pokemon-card {
-        border-width: 4px;
-        padding: 4px;
-        min-height: 180px;
-        font-size: 11px;
-    }
-
-    .stat-row {
-        grid-template-columns: 38px 20px 1fr;
-        font-size: 9px;
-    }
-
-    .stat-name {
-        font-size: 9px;
-    }
-}
-/*  devices like iphone 17s */
-@media (min-width: 416px) and (max-width: 820px) {
-    body {
-        margin: 0 24px;
-        overflow-x: hidden;
-    }
-
-    header img,
-    #Pokemonresult img {
-        max-width: 100%;
-        height: auto;
-    }
-
-    #Team {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
-    }
-
-    .pokemon-card {
-        box-sizing: border-box;
-        width: 100%;
-        max-width: 340px;
-        height: auto;
-        min-height: 260px;
-    }
-
-    .pokemon-card img {
-        max-width: 100%;
-        height: auto;
-    }
-}
-
-/* Tablets or like ipads */
-@media (min-width: 821px) and (max-width: 1199px) {
-    body {
-        margin: 0 40px;
-    }
-
-    #Team {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 16px;
-    }
-
-    .pokemon-card {
-        box-sizing: border-box;
-        width: 100%;
-        max-width: 300px;
-        height: auto;
-        min-height: 260px;
-    }
-
-    .pokemon-card img {
-        max-width: 100%;
-        height: auto;
-    }
-}
-
-/* Large devices */
-@media (min-width: 1600px) {
-    body {
-        max-width: 1400px;
-        margin-left: auto;
-        margin-right: auto;
-    }
-}
-
 #suggestions {
     list-style: none;
     margin: 8px auto;
@@ -314,7 +233,7 @@ image{
     text-align: left;
     background: rgba(255, 255, 255, 0.85);
     border: 1px solid #ccc;
-    border-radius: 8px;
+    border-radius: 24px;
     color: #000;
 }
 
@@ -348,7 +267,7 @@ image{
     text-align: left;
     background: rgba(255, 255, 255, 0.85);
     border: 1px solid #ccc;
-    border-radius: 8px;
+    border-radius: 24px;
     color: #000;
     text-transform: capitalize;
 }
@@ -366,4 +285,83 @@ image{
 #suggest-wrap #suggestions,
 #suggest-wrap #preview {
     margin: 8px 0;
+}
+
+/* Shared fluid rules */
+img { max-width: 100%; }
+
+h1 { font-size: clamp(1.4rem, 5vw, 2rem); }
+h2 { font-size: clamp(1.1rem, 4vw, 1.5rem); }
+
+.team-heading { flex-wrap: wrap; }
+
+#suggest-wrap #suggestions,
+#suggest-wrap #preview {
+    width: min(280px, 100%);
+}
+
+#search-status { color: #64748b; }
+
+/* Tablet: 2 cards per row */
+@media (min-width: 641px) {
+    #Team {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+/* Desktop: 3 cards per row */
+@media (min-width: 1024px) {
+    #Team {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
+
+/* Mobile: 1 card per row, tighter spacing */
+@media (max-width: 640px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    header {
+        margin-bottom: 20px;
+    }
+
+    header img {
+        width: 140px;
+    }
+
+    input {
+        width: 100%;
+        max-width: 360px;
+        display: block;
+        margin: 0 auto 10px;
+        font-size: 16px; /* prevents iOS zoom on focus */
+    }
+
+    .btn {
+        min-height: 40px;
+        padding: 8px 20px;
+    }
+
+    #suggest-wrap {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #suggest-wrap #suggestions,
+    #suggest-wrap #preview {
+        width: 100%;
+        max-width: 360px;
+    }
+
+    .remove {
+        padding: 10px 30px;
+    }
+
+    .stat-row {
+        grid-template-columns: 58px 24px 1fr;
+        gap: 6px;
+    }
 }

@@ -2,7 +2,7 @@ const searchBtn = document.getElementById("search");
 const searchInput = document.getElementById("pokemon-search-button");
 const resultDiv = document.getElementById("Pokemonresult");
 const teamDiv = document.getElementById("Team");
-
+ 
 let team = JSON.parse(localStorage.getItem("team")) || [];
 displayTeam();
 
@@ -14,7 +14,9 @@ const API = "https://pokeapi.co/api/v2/pokemon";
 const statusEl = document.getElementById("search-status");
 const retryBtn = document.getElementById("retry");
 const listEl = document.getElementById("suggestions");
-
+const previewEl = document.getElementById("preview");
+const previewCache = {};
+let previewToken = 0;
 let allNames = null;
 let namesPromise = null;
 let debounceTimer = null;
@@ -49,9 +51,58 @@ function loadNames() {
     return namesPromise;
 }
 
+function spriteUrl(data) {
+    return data.sprites.front_default ||
+        data.sprites.other?.["official-artwork"]?.front_default ||
+        "";
+}
+
+function hidePreview() {
+    previewToken++;
+    previewEl.hidden = true;
+    previewEl.textContent = "";
+}
+
+function showPreview(name) {
+    const token = ++previewToken;
+    const request = previewCache[name] ||
+        (previewCache[name] = fetch(`${API}/${encodeURIComponent(name)}`)
+            .then((response) => {
+                if (!response.ok) throw new Error("Pokemon not found");
+                return response.json();
+            }));
+
+    request
+        .then((data) => {
+            if (token !== previewToken) return;
+            previewEl.textContent = "";
+
+            const row = document.createElement("div");
+            row.className = "preview-row";
+
+            const img = document.createElement("img");
+            img.src = spriteUrl(data);
+            img.alt = data.name;
+            img.width = 96;
+            row.appendChild(img);
+
+            const types = document.createElement("p");
+            types.textContent = `${data.name}: ${data.types.map((t) => t.type.name).join(", ")}`;
+            row.appendChild(types);
+
+            previewEl.appendChild(row);
+            previewEl.hidden = false;
+        })
+        .catch(() => {
+            delete previewCache[name];
+            if (token === previewToken) hidePreview();
+        });
+}
+
 function clearResults() {
     detailToken++;
     lastQuery = null;
+    hidePreview();
     renderSuggestions([]);
     resultDiv.textContent = "";
 }
@@ -69,6 +120,7 @@ function renderSuggestions(names) {
         // mousedown keeps focus in the input
         li.addEventListener("mousedown", (e) => e.preventDefault());
         li.addEventListener("click", () => selectPokemon(name));
+        li.addEventListener("mouseenter", () => showPreview(name));
         listEl.appendChild(li);
     });
     listEl.hidden = names.length === 0;
@@ -85,6 +137,7 @@ function setActive(index) {
     });
     searchInput.setAttribute("aria-activedescendant", items[activeIndex].id);
     items[activeIndex].scrollIntoView({ block: "nearest" });
+    showPreview(items[activeIndex].textContent);
 }
 
 function runSearch(force) {
@@ -98,6 +151,7 @@ function runSearch(force) {
     }
     if (!force && query === lastQuery) return;
     lastQuery = query;
+    hidePreview();
     renderSuggestions([]);
     resultDiv.textContent = "";
     detailToken++;
@@ -127,6 +181,7 @@ function selectPokemon(name) {
     clearTimeout(debounceTimer);
     searchInput.value = name;
     lastQuery = name;
+    hidePreview();
     renderSuggestions([]);
     const token = ++detailToken;
     resultDiv.textContent = "";
@@ -164,12 +219,17 @@ function showPokemon(data) {
             localStorage.setItem("team", JSON.stringify(team));
             displayTeam();
         }
+
+        resultDiv.textContent = "";
+        searchInput.value = "";
+        clearResults();
+        
     });
 
     const Image = document.createElement("img");
     Image.width = 250;
     Image.alt = data.name;
-    Image.src = data.sprites.front_default;
+    Image.src = spriteUrl(data);
     resultDiv.appendChild(Image);
 
     const types = document.createElement("p");
@@ -204,6 +264,8 @@ function displayTeam() {
 
         const pokemonName = document.createElement("p");
         const Image = document.createElement("img");
+        const imageWrap = document.createElement("div");
+        imageWrap.className = "image-wrap";
 
         // Pokemon stats
         const statsPanel = document.createElement("p");
@@ -235,20 +297,28 @@ function displayTeam() {
             statsPanel.appendChild(statRow);
         });
 
-        pokemonCard.appendChild(statsPanel);
+        imageWrap.appendChild(statsPanel);
+        pokemonCard.appendChild(imageWrap);
 
         // Pokemon image and name
         Image.width = 180;
-        Image.src = pokemon.sprites.front_default;
-        pokemonCard.appendChild(Image);
+        Image.src = spriteUrl(pokemon);
+        imageWrap.appendChild(Image);
 
         pokemonName.textContent = pokemon.nickname || pokemon.name;
         pokemonCard.appendChild(pokemonName);
+
+        const abilities = pokemon.abilities
+                          .map((a) => a.ability.name)
+                          .join(", ");
+        const abilitiesText = document.createElement("p");
+        abilitiesText.textContent = `Abilities: ${abilities}`;
+        pokemonCard.appendChild(abilitiesText);
         teamDiv.appendChild(pokemonCard);
 
         // Remove button
         const removeButton = document.createElement("button");
-        removeButton.textContent = "Remove";
+        removeButton.textContent = "🗑️ㅤRemove";
         removeButton.className = "btn remove";
         pokemonCard.appendChild(removeButton);
 
@@ -256,6 +326,11 @@ function displayTeam() {
             team.splice(index, 1);
             localStorage.setItem("team", JSON.stringify(team));
             displayTeam();
+
+
+        // Update team count
+        const teamCount = document.getElementById("team-count");
+        teamCount.textContent = `${team.length}/6 Pokemon`;
         });
     });
 }
