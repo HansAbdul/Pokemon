@@ -2,6 +2,7 @@ const searchBtn = document.getElementById("search");
 const searchInput = document.getElementById("pokemon-search-button");
 const resultDiv = document.getElementById("Pokemonresult");
 const teamDiv = document.getElementById("Team");
+const sortButton = document.getElementById("Sort");
  
 let team = JSON.parse(localStorage.getItem("team")) || [];
 displayTeam();
@@ -204,12 +205,36 @@ function selectPokemon(name) {
 }
 
 function showPokemon(data) {
-    resultDiv.textContent = data.name;
+    resultDiv.textContent = "";
+
+    const card = document.createElement("div");
+    card.className = "result-card";
+
+    const Image = document.createElement("img");
+    Image.alt = data.name;
+    Image.src = spriteUrl(data);
+    card.appendChild(Image);
+
+    const name = document.createElement("h3");
+    name.className = "result-name";
+    name.textContent = data.name;
+    card.appendChild(name);
+
+    const types = document.createElement("div");
+    types.className = "result-types";
+    data.types.forEach((t) => {
+        const tag = document.createElement("span");
+        tag.className = "type-tag";
+        tag.textContent = t.type.name;
+        types.appendChild(tag);
+    });
+    card.appendChild(types);
 
     const addButton = document.createElement("button");
     addButton.textContent = "Add to Team";
     addButton.className = "btn btn-add";
-    resultDiv.appendChild(addButton);
+    card.appendChild(addButton);
+    resultDiv.appendChild(card);
 
     addButton.addEventListener("click", () => {
         if (team.length >= 6) {
@@ -225,21 +250,22 @@ function showPokemon(data) {
         clearResults();
         
     });
+}
 
-    const Image = document.createElement("img");
-    Image.width = 250;
-    Image.alt = data.name;
-    Image.src = spriteUrl(data);
-    resultDiv.appendChild(Image);
-
-    const types = document.createElement("p");
-    types.style.color = "white";
-    types.textContent = data.types.map((t) => t.type.name).join(", ");
-    resultDiv.appendChild(types);
+function sortTeam() {
+    team.sort((pokemonA, pokemonB) => {
+        const nameA = (pokemonA.nickname || pokemonA.name).toLowerCase();
+        const nameB = (pokemonB.nickname || pokemonB.name).toLowerCase();
+        return nameA.localeCompare(nameB);
+        
+    });
+    localStorage.setItem("team", JSON.stringify(team));
+    displayTeam();
 }
 
 function displayTeam() {
     teamDiv.textContent = "";
+    document.getElementById("team-count").textContent = `${team.length}/6 Pokemon`;
 
     team.forEach((pokemon, index) => {
         const pokemonCard = document.createElement("div");
@@ -326,11 +352,6 @@ function displayTeam() {
             team.splice(index, 1);
             localStorage.setItem("team", JSON.stringify(team));
             displayTeam();
-
-
-        // Update team count
-        const teamCount = document.getElementById("team-count");
-        teamCount.textContent = `${team.length}/6 Pokemon`;
         });
     });
 }
@@ -349,6 +370,7 @@ searchInput.addEventListener("input", () => {
 
 searchBtn.addEventListener("click", () => runSearch(false));
 retryBtn.addEventListener("click", () => retryAction && retryAction());
+sortButton.addEventListener("click", sortTeam);
 
 searchInput.addEventListener("keydown", (event) => {
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
