@@ -393,6 +393,7 @@ viewPanel.addEventListener("click", () => changeView("panel"));
 mobileQuery.addEventListener("change", () => changeView(currentView));
 changeView(currentView);
 
+
 searchInput.addEventListener("keydown", (event) => {
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
         if (!listEl.children.length) return;
