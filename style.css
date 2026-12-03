@@ -64,10 +64,30 @@ header img {
     border-radius: 24px;
 }
 
+
 #Pokemonresult img {
     max-width: 100%;
     height: auto;
     border-radius: 24px;
+}
+
+.view-toggle {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    background-color: #eee;
+    border-radius: 10px;
+}
+
+.view-toggle .btn {
+    margin-bottom: 0;
+    border-radius: 6px;
+    color: #000;
+}
+
+.view-toggle .btn:hover {
+    background-color: #000000;
+    color: white;
 }
 
 .result-card {
@@ -173,6 +193,11 @@ header img {
     align-items: end;
 }
 
+.pokemon-card > p:first-of-type,
+#suggestions li {
+    text-transform: capitalize;
+}
+
 .remove {
     margin-top: 8px;
     color: red;
@@ -200,7 +225,7 @@ header img {
 
 #Sort {
     margin-bottom: 0;
-    background-color: #1e88e5;
+    background-color: #b6d9a5;
     border-radius: 10px;
     display: inline-flex;
     align-items: center;
@@ -393,6 +418,10 @@ h2 { font-size: clamp(1.1rem, 4vw, 1.5rem); }
 
 /* Mobile: 1 card per row, tighter spacing */
 @media (max-width: 640px) {
+    .view-toggle {
+        display: none;
+    }
+
     body {
         padding: 20px 12px;
     }
@@ -436,6 +465,129 @@ h2 { font-size: clamp(1.1rem, 4vw, 1.5rem); }
     .stat-row {
         grid-template-columns: 58px 24px 1fr;
         gap: 6px;
+    }
+}
+
+/* Panel view: one wide horizontal row per Pokemon */
+#Team.panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+}
+
+#Team.panel .pokemon-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    padding: 12px 56px 12px 12px;
+    text-align: left;
+}
+
+/* lets the image and stats become direct flex items of the card */
+#Team.panel .image-wrap {
+    display: contents;
+}
+
+#Team.panel .pokemon-card img {
+    order: 0;
+    width: 110px;
+    flex-shrink: 0;
+}
+
+#Team.panel .pokemon-card > p {
+    margin: 0;
+}
+
+#Team.panel .pokemon-card > p:first-of-type {
+    order: 1;
+    flex: 1 1 120px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#Team.panel .pokemon-card > p:nth-of-type(2) {
+    order: 2;
+    flex: 1 1 160px;
+    color: #64748b;
+}
+
+#Team.panel .stats {
+    order: 3;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 20px;
+    position: static;
+    flex: 2 1 320px;
+    padding: 0;
+    background: none;
+    color: inherit;
+    pointer-events: auto;
+}
+
+#Team.panel .stat-row {
+    grid-template-columns: 92px 28px 1fr;
+    font-size: 13px;
+}
+
+#Team.panel .stat-name {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: normal;
+    text-transform: capitalize;
+}
+
+#Team.panel .stat-bar {
+    height: 8px;
+    background-color: #e3e8ef;
+}
+
+#Team.panel .remove {
+    order: 4;
+    margin: 0;
+    padding: 10px 24px;
+}
+
+/* Tablet and up: keep the view toggle on the left, mirroring Sort on the right */
+@media (min-width: 641px) {
+    .view-toggle {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+}
+
+/* Phone: stack each panel vertically */
+@media (max-width: 640px) {
+    #Team.panel .pokemon-card {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 16px 12px;
+        text-align: center;
+    }
+
+    #Team.panel .pokemon-card > p:first-of-type,
+    #Team.panel .pokemon-card > p:nth-of-type(2) {
+        flex: 0 0 auto;
+    }
+
+    #Team.panel .stats {
+        flex: 0 0 auto;
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+        text-align: left;
+    }
+
+    #Team.panel .stat-row {
+        grid-template-columns: 92px 28px 1fr;
+    }
+
+    #Team.panel .remove {
+        width: 100%;
     }
 }
 

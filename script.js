@@ -3,6 +3,9 @@ const searchInput = document.getElementById("pokemon-search-button");
 const resultDiv = document.getElementById("Pokemonresult");
 const teamDiv = document.getElementById("Team");
 const sortButton = document.getElementById("Sort");
+const viewCard = document.getElementById("view-card");
+const viewPanel = document.getElementById("view-panel");
+
  
 let team = JSON.parse(localStorage.getItem("team")) || [];
 displayTeam();
@@ -25,6 +28,8 @@ let lastQuery = null;
 let activeIndex = -1;
 let detailToken = 0;
 let retryAction = null;
+let currentView = "card";
+
 
 function setStatus(message, retry) {
     statusEl.textContent = message;
@@ -356,6 +361,18 @@ function displayTeam() {
     });
 }
 
+const mobileQuery = window.matchMedia("(max-width: 640px)");
+
+function changeView(view) {
+    if (mobileQuery.matches) view = "card";
+    currentView = view;
+    
+    teamDiv.classList.toggle("panel",currentView === "panel");
+}
+
+
+
+
 // Typeahead: debounce input, Search button/Enter run immediately (deduped by lastQuery)
 searchInput.addEventListener("input", () => {
     clearTimeout(debounceTimer);
@@ -371,6 +388,10 @@ searchInput.addEventListener("input", () => {
 searchBtn.addEventListener("click", () => runSearch(false));
 retryBtn.addEventListener("click", () => retryAction && retryAction());
 sortButton.addEventListener("click", sortTeam);
+viewCard.addEventListener("click", () => changeView("card"));
+viewPanel.addEventListener("click", () => changeView("panel"));
+mobileQuery.addEventListener("change", () => changeView(currentView));
+changeView(currentView);
 
 searchInput.addEventListener("keydown", (event) => {
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
