@@ -594,3 +594,25 @@ h2 { font-size: clamp(1.1rem, 4vw, 1.5rem); }
 
 
 
+
+
+
+.info {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+    background-color: #1e88e5;
+    font-style: italic;
+    font-family: Georgia, serif;
+    z-index: 5;
+    pointer-events: auto;
+}
+
+.info:hover {
+    background-color: #1565c0;
+}

@@ -359,8 +359,9 @@ function displayTeam() {
         });
 
         const info = document.createElement("button");
-        info.textContent = `Info: ${pokemon.name}`;
+        info.textContent = "i";
         info.className = "btn info";
+        info.title = `More info about ${pokemon.name}`;
         pokemonCard.appendChild(info);
         info.addEventListener("click", () => {
             window.location.href = `details.html?id=${pokemon.id}`;
