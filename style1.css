@@ -1,0 +1,33 @@
+#Name {
+    text-transform: capitalize;
+    text-align: center;
+    font-family: sans-serif;
+}
+
+#image {
+    border: 1px solid #8a2020;
+    border-radius: 5px;
+}
+
+#stats { 
+    white-space: pre-line; 
+    font-size: 14spx;
+    color: #333;
+    gap: 40px;
+}
+
+
+.details {
+    display: flex;            
+    justify-content: center;
+    align-items: center;      
+    gap: 40px;                
+    max-width: 600px;
+    margin: 0 auto;           
+    padding: 10px;
+}
+
+
+.left  { text-align: center; }
+.right { flex: 1; }
+

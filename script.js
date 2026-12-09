@@ -6,7 +6,6 @@ const sortButton = document.getElementById("Sort");
 const viewCard = document.getElementById("view-card");
 const viewPanel = document.getElementById("view-panel");
 
- 
 let team = JSON.parse(localStorage.getItem("team")) || [];
 displayTeam();
 
@@ -358,6 +357,14 @@ function displayTeam() {
             localStorage.setItem("team", JSON.stringify(team));
             displayTeam();
         });
+
+        const info = document.createElement("button");
+        info.textContent = `Info: ${pokemon.name}`;
+        info.className = "btn info";
+        pokemonCard.appendChild(info);
+        info.addEventListener("click", () => {
+            window.location.href = `details.html?id=${pokemon.id}`;
+        });
     });
 }
 
@@ -392,6 +399,8 @@ viewCard.addEventListener("click", () => changeView("card"));
 viewPanel.addEventListener("click", () => changeView("panel"));
 mobileQuery.addEventListener("change", () => changeView(currentView));
 changeView(currentView);
+
+
 
 
 searchInput.addEventListener("keydown", (event) => {
